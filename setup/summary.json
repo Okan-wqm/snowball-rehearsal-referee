@@ -277,6 +277,12 @@
       "commit": "27957c9b86d60a0e639cf312666163c0363bd525",
       "seed_sha256": null,
       "spec_tohum_sha256": "8a128bb8f0d7a21464f36a7eb813f079889015e4e33eea473ac914fb0fa5ac12"
+    },
+    {
+      "bootstrap_sha256": "48b3c52a389b64ce927cd9f7fb49328d2420a9e12967c9dd6378eede7bf8017c",
+      "commit": "0970984b67868844951e9cf8a377f1b9e8f2d846",
+      "seed_sha256": null,
+      "spec_tohum_sha256": "f6bf4e9f65466ab92224682784aa5bea57d33f80af16c7cc0f34d6c60148f27d"
     }
   ],
   "honesty_exception": {
