@@ -206,7 +206,7 @@ class ClosedPullTest(unittest.TestCase):
         self.assertTrue(lines[42].startswith("**Geçiş.** Kararın öncesinde"))  # 29u:43, as it was
         self.assertEqual(lines[45], "")
         self.assertTrue(lines[46].startswith("**Kapalı PR'ların okuması**"))
-        self.assertEqual(len(lines), 61)
+        self.assertEqual(len(lines), 72)  # epoch AR appended 62-72 (seed-109)
         self.assertEqual([n for n, line in enumerate(lines[45:], 46) if len(line) > 120], [])
 
 
@@ -256,8 +256,8 @@ class RecordsTest(unittest.TestCase):
         self.assertIn("| `tohum/CHANGELOG-25.md` | Değişiklik Günlüğü — Tohum, 2.2'nin Yirmi Dördüncü Kayıtları |", index)
         self.assertEqual(log[0], "# Değişiklik Günlüğü — Tohum, 2.2'nin Yirmi Dördüncü Kayıtları")
         top = (TOHUM / "CHANGELOG.md").read_text(encoding="utf-8").splitlines()
-        self.assertTrue(top[6].startswith("- 2.2 (2026-11-28, E754–E756; tohum dönemi AP,"))  # the newest entry
-        self.assertTrue(top[6].endswith("`CHANGELOG-25.md`; başında **İlk iş**."))
+        self.assertTrue(top[7].startswith("- 2.2 (2026-11-28, E754–E756; tohum dönemi AP,"))  # under epoch AR's entry
+        self.assertTrue(top[7].endswith("`CHANGELOG-25.md`; başında **İlk iş**."))
         self.assertLessEqual(len(top), 70)  # AF's room
         self.assertLessEqual(len(log), 80)
         self.assertEqual([n for n, line in enumerate(log, 1) if len(line) > 120], [])

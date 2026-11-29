@@ -60,7 +60,7 @@ class ChainPagesTest(unittest.TestCase):
 
     def test_29j_states_the_second_entry_case(self):  # root_page_drops_the_second_entry_case
         self.assertIn("`verify_second_entry_same_root` ikinci girdi kırık değil.", flat(page("29j")))
-        self.assertEqual(len(page("29j").splitlines()), 62)  # on line 30: `29j:59-60` (E631's answer) did not move
+        self.assertEqual(len(page("29j").splitlines()), 80)  # on line 30: `29j:59-60` (E631's answer) did not move; epoch AR appended 63-80
 
 
 class OutagePagesTest(unittest.TestCase):
