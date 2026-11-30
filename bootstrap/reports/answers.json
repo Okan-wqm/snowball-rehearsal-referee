@@ -220,6 +220,11 @@
       "id": "seed-111-an-organ-whose-language-the-image-lacks-has-a-valid-run-as-built-and-26r-says-not-valid",
       "changelog": "CHANGELOG-27",
       "kind": "answered"
+    },
+    {
+      "id": "seed-112-mf9-is-done-when-its-reject-has-run-live-and-the-live-loop-gets-the-code-only-after-the-exit-that-needs-mf9-done",
+      "changelog": "CHANGELOG-28",
+      "kind": "answered"
     }
   ],
   "carried": {
