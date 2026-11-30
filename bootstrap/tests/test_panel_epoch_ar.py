@@ -286,8 +286,8 @@ class RecordsTest(unittest.TestCase):
         self.assertIn("| `tohum/CHANGELOG-26.md` | Değişiklik Günlüğü — Tohum, 2.2'nin Yirmi Beşinci Kayıtları |", index)
         self.assertEqual(log[0], "# Değişiklik Günlüğü — Tohum, 2.2'nin Yirmi Beşinci Kayıtları")
         top = (TOHUM / "CHANGELOG.md").read_text(encoding="utf-8").splitlines()
-        self.assertTrue(top[6].startswith("- 2.2 (2026-11-29, E757–E758; tohum dönemi AR,"))  # the newest entry
-        self.assertTrue(top[6].endswith("`CHANGELOG-26.md`; başında **İlk iş**."))
+        self.assertTrue(top[7].startswith("- 2.2 (2026-11-29, E757–E758; tohum dönemi AR,"))  # under epoch AS's entry
+        self.assertTrue(top[7].endswith("`CHANGELOG-26.md`; başında **İlk iş**."))
         self.assertLessEqual(len(top), 70)  # AF's room
         self.assertLessEqual(len(log), 80)
         self.assertEqual([n for n, line in enumerate(log, 1) if len(line) > 120], [])
