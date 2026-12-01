@@ -436,8 +436,10 @@ class SeedDataVectorsTest(unittest.TestCase):
                 with self.subTest(case=case["id"]):
                     changed = case["changed"]
                     self.assertTrue(case["id"].startswith(name + "."))
-                    self.assertTrue({"id", "purpose", "cmd", "fixture", "expect", "changed"} <= set(case)
-                                    <= {"id", "purpose", "cmd", "stdin", "fixture", "expect", "changed"})
+                    # `census_copy`'s cases carry their units beside `purpose`, the bootstrap's census check's input (29zd)
+                    units = {"units"} if name == "census_copy" else set()
+                    self.assertTrue({"id", "purpose", "cmd", "fixture", "expect", "changed"} | units <= set(case)
+                                    <= {"id", "purpose", "cmd", "stdin", "fixture", "expect", "changed"} | units)
                     self.assertTrue({"description", "cmd", "fixture", "expect_not"} <= set(changed)
                                     <= {"description", "cmd", "stdin", "fixture", "expect_not"})
                     self.assertTrue(case["expect"])

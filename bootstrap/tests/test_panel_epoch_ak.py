@@ -310,8 +310,8 @@ class RecordsTest(unittest.TestCase):
         self.assertIn("| `tohum/00g-gorev-haritasi-sahibin-ipuclari-5.md` | Görev Haritası, Devam: Sahibin İpuçları V | "
                       "her oturumda, görev seçilirken (`00f`'nin devamı) |", index)
         log = (TOHUM / "CHANGELOG.md").read_text(encoding="utf-8").splitlines()
-        self.assertTrue(log[14].startswith("- 2.2 (2026-11-23, E739–E743; tohum dönemi AK,"))  # under epochs AT's, AS's, AR's, AP's, AO's, AN's, AL's and AM's entries
-        self.assertTrue(log[14].endswith("`CHANGELOG-20.md`; başında **İlk iş**."))
+        self.assertTrue(log[15].startswith("- 2.2 (2026-11-23, E739–E743; tohum dönemi AK,"))  # under epochs AU's, AT's, AS's, AR's, AP's, AO's, AN's, AL's and AM's entries
+        self.assertTrue(log[15].endswith("`CHANGELOG-20.md`; başında **İlk iş**."))
         answers = json.loads((BOOT / "reports" / "answers.json").read_text(encoding="utf-8"))["answers"]
         self.assertEqual([(a["id"], a["kind"]) for a in answers if a["changelog"] == "CHANGELOG-20"],
                          [(REPORT, "answered")])
@@ -319,8 +319,10 @@ class RecordsTest(unittest.TestCase):
     def test_the_pages_fit(self):
         for p in TOHUM.glob("*.md"):
             self.assertLessEqual(len(p.read_text(encoding="utf-8").splitlines()), 80, p.name)
-        for prefix in ("00g", "29za"):
-            self.assertEqual([n for n, line in enumerate(page(prefix).splitlines(), 1) if len(line) > 120], [], prefix)
+        # 29za:42 alone is wider (147): seed-113's required pointer ends 29za:40's first sentence there, and no word or
+        # line of 29za may move (E761, `test_panel_epoch_au` pins the line whole)
+        for prefix, wide in (("00g", []), ("29za", [42])):
+            self.assertEqual([n for n, line in enumerate(page(prefix).splitlines(), 1) if len(line) > 120], wide, prefix)
 
 
 if __name__ == "__main__":

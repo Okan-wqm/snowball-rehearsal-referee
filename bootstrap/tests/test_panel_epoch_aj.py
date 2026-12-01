@@ -185,9 +185,9 @@ class RecordsTest(unittest.TestCase):
         self.assertIn("| `tohum/00f-gorev-haritasi-sahibin-ipuclari-4.md` | Görev Haritası, Devam: Sahibin İpuçları IV |",
                       index)
         log = (TOHUM / "CHANGELOG.md").read_text(encoding="utf-8").splitlines()
-        self.assertEqual(log[15], "- 2.2 (2026-11-23, E736; tohum dönemi AJ, sahibin ipucu: doğrudan da yanlıştan da "
+        self.assertEqual(log[16], "- 2.2 (2026-11-23, E736; tohum dönemi AJ, sahibin ipucu: doğrudan da yanlıştan da "
                                  "öğrenmek, her sorunu sınıf olarak kapatmak, üstünü örtmemek; yeni `00f`): "
-                                 "`CHANGELOG-19.md`; başında **İlk iş**.")  # under epochs AT's, AS's, AR's, AP's, AO's, AN's, AL's, AM's and AK's entries (log[6]-log[14])
+                                 "`CHANGELOG-19.md`; başında **İlk iş**.")  # under epochs AU's, AT's, AS's, AR's, AP's, AO's, AN's, AL's, AM's and AK's entries (log[6]-log[15])
         for p in TOHUM.glob("*.md"):
             self.assertLessEqual(len(p.read_text(encoding="utf-8").splitlines()), 80, p.name)
 

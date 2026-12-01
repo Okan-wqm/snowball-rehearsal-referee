@@ -334,6 +334,7 @@ def cmd_pull(args: argparse.Namespace) -> int:
     policy = config.load_policy(root)
     summary_cfg = config.load_summary(root)
     hashes = operator_hashes(root, summary_cfg)  # a vectors or seats hash the summary does not name stops the run (`25`)
+    census_missing = census_check(root, summary_cfg)  # a census set unequal to its seed group stops it too (`29zd`)
     # The seed's stage table is loaded here, outside the content guard below: a broken table stops the run
     # (a seed defect, `26a`) instead of turning into the Founder's `pull_error` rejection. It is the table that holds
     # (`stagelock.open_table`): Stage 0's before the operator's lock (`setup/stage.json`, `asama-0/10a`), then the open
@@ -360,7 +361,8 @@ def cmd_pull(args: argparse.Namespace) -> int:
     faults = exam_faults_in_force(repo, summary_cfg, config.load_exam_faults(root))
     meta["exam_faults"] = faults
     try:
-        return _pull_classify(boot, policy, summary_cfg, table, prev, repo, base, head, meta, out, waived, reverted)
+        return _pull_classify(boot, policy, summary_cfg, table, prev, repo, base, head, meta, out, waived, reverted,
+                              census_missing)
     except (ValueError, TypeError, KeyError, IndexError, AttributeError, RecursionError) as exc:
         # Content of the commit broke a step that should have named it. Rejecting it is the only safe
         # answer that does not wedge the referee: without a signed result the same head comes back every
@@ -409,6 +411,77 @@ def operator_hashes(root: Path, summary_cfg: config.Summary) -> dict[str, Any]:
                                      f"{getattr(reference, key)}, this run's {dict(OPERATOR_HASHED)[key]}/ hashes to "
                                      f"{found[key]} (`25`, `01c`)")
     return found
+
+
+# The seed's census vector groups, each bound to the target it is made from by that target's kind and `base_sha`, never
+# by a name (`29zd` (4), review S2 of PR #49): the toy's, whose summary `base_sha` is null (`29za:9-11`, `29o:45-46`), and
+# the copy's at the `base_sha` the group was derived at (`29zc:10`, the group's `source`). A later group comes with the
+# seed epoch that commits it, and with its row here.
+CENSUS_GROUPS = {"census": ("toy", None), "census_copy": ("copy", "4f479013a42f4b750e0784cc2500bd17d932af1a")}
+CENSUS_CMD = ("python", "-m", "cases.build", "produce")  # `29za:24-25`: `python -m cases.build produce <tool> <rule>`
+
+
+def census_groups(root: Path) -> dict[str, tuple[str, dict[str, frozenset[str] | None]]]:
+    """The census vector groups of the referee repository's `vectors/vectors.json` (`29zd` (4)), each as its tool and
+    its rules, every rule with the units its case carries (`census_copy`'s ``units``, beside ``purpose``) or None (the
+    toy's group carries none). No `vectors.json` is no group. A group whose case is not one rule of one tool, or that
+    carries units on some cases only, is the seed's defect: the run stops here, never the Founder's rejection."""
+    path = root / "vectors" / "vectors.json"
+    if not path.is_file():
+        return {}
+    try:
+        seed = json.loads(path.read_text(encoding="utf-8"))
+    except (UnicodeDecodeError, ValueError, RecursionError) as exc:
+        raise config.ConfigError(f"vectors/vectors.json is not valid JSON: {exc}") from exc
+    found: dict[str, tuple[str, dict[str, frozenset[str] | None]]] = {}
+    for name in CENSUS_GROUPS:
+        group = seed.get(name) if isinstance(seed, dict) else None
+        if group is None:
+            continue
+        cases = group.get("cases") if isinstance(group, dict) else None
+        rules: dict[str, frozenset[str] | None] = {}
+        tools: set[str] = set()
+        for i, case in enumerate(cases if isinstance(cases, list) and cases else [None]):
+            argv = case["cmd"].split() if isinstance(case, dict) and isinstance(case.get("cmd"), str) else []
+            listed = case.get("units") if isinstance(case, dict) else None
+            if (len(argv) != len(CENSUS_CMD) + 2 or tuple(argv[:len(CENSUS_CMD)]) != CENSUS_CMD or argv[-1] in rules
+                    or ("units" in case and not (isinstance(listed, list) and listed
+                                                 and all(isinstance(u, str) and u for u in listed)))):
+                raise config.ConfigError(f"vectors/vectors.json {name}.cases[{i}] is not one rule of one tool "
+                                         "(`29za:24-25`, `29zd`)")
+            tools.add(argv[-2])
+            rules[argv[-1]] = frozenset(listed) if "units" in case else None
+        if len(tools) != 1 or len({each is None for each in rules.values()}) != 1:
+            raise config.ConfigError(f"vectors/vectors.json {name}: one tool, and units on every case or on none "
+                                     "(`29zd`)")
+        found[name] = (tools.pop(), rules)
+    return found
+
+
+def census_check(root: Path, summary_cfg: config.Summary) -> list[str]:
+    """`29zd` (4), beside the vectors' hash at every pull that judges a head: each ``targets[].census`` is held equal to
+    the seed's group its ``vector`` names, a group bound to that very target (its kind and `base_sha`, `CENSUS_GROUPS`)
+    that no earlier target's census names, with the same tool, the same rule ids and for each rule the same units. A
+    difference, or a census on a target its group is not bound to, stops the run with the operator's reason
+    ``census_set_differs:<index of the target>``: no rule id in it, and never the Founder's rejection. Returns what
+    every exit request hears (`29zd` (4)): ``census_missing:<index>`` for each target with no census to which a group of
+    the seed is bound."""
+    groups = census_groups(root)
+    targets = summary_cfg.targets or ()
+    named: set[str] = set()
+    for i, t in enumerate(targets):
+        if t.census is None:
+            continue
+        group = groups.get(t.census.vector)
+        rules = {r.rule_id: None if r.units is None else frozenset(r.units) for r in t.census.rules}
+        if (group is None or CENSUS_GROUPS[t.census.vector] != (t.kind, t.base_sha) or t.census.vector in named
+                or (t.census.tool, rules) != group):
+            raise config.ConfigError(f"census_set_differs:{i}: setup/summary.json targets[{i}].census is not the "
+                                     "seed's vector group it names (its tool, rule ids and units per rule; `29zd`); "
+                                     "the operator's to fix, never the Founder's rejection")
+        named.add(t.census.vector)
+    bound = {CENSUS_GROUPS[name] for name in groups}  # the targets the seed's groups are made from
+    return [f"census_missing:{i}" for i, t in enumerate(targets) if t.census is None and (t.kind, t.base_sha) in bound]
 
 
 def exam_faults_in_force(repo: Path, summary_cfg: config.Summary, faults: list[config.ExamFault]) -> list[str]:
@@ -554,7 +627,8 @@ def exit_pin(prev: dict[str, Any], reverted: list[str], stage: int) -> tuple[str
 
 def _pull_classify(boot: config.Bootstrap, policy: config.Policy, summary_cfg: config.Summary,
                    table: stages.StageTable, prev: dict[str, Any], repo: Path, base: str, head: str,
-                   meta: dict[str, Any], out: Path, waived: list[str], reverted: list[str]) -> int:
+                   meta: dict[str, Any], out: Path, waived: list[str], reverted: list[str],
+                   census_missing: list[str] | None = None) -> int:
     epoch = summary_cfg.epoch
     pinned, meta["exit_released"] = exit_pin(prev, reverted, table.stage)
     if epoch is not None and head == epoch.commit:
@@ -713,6 +787,8 @@ def _pull_classify(boot: config.Bootstrap, policy: config.Policy, summary_cfg: c
         # tests still run and one request hears everything that is missing.
         meta["exit_checks"], meta["toy_tree_sha256"] = exitchecks.run(
             tar_bytes, tar_file(tar_bytes, LEDGER_FILE), ledger_base, summary_cfg.targets)
+        if census_missing:  # `29zd` (4): a target whose census group exists and that has no census; `decide` names it
+            meta["census_missing"] = list(census_missing)
         # The exit's other reasons may quote the Founder's paths too; none says a target's name in clear (E290).
         names = exitchecks.target_names(summary_cfg.targets)
         if own_head:  # the request's own reasons wait for the code's verdict (E630): `decide` judges them after it

@@ -395,7 +395,9 @@ class PagesTest(unittest.TestCase):
         self.assertEqual(set(re.findall(r"`([a-z_\[\].]+)`", optional)),
                          {"seed_epochs", "targets", "targets[].safety_paths"} | {
                              f for fields in config.OWNER_EXCEPTIONS.values() for f in (fields.exception, fields.commitment)})
-        self.assertEqual(config.TARGET_OPTIONAL_KEYS, {"safety_paths"})
+        # `census` is optional too, but never setup's: the operator writes it with the epoch that delivers its vector
+        # group (29zd (2)), so 29o's setup form does not name it
+        self.assertEqual(config.TARGET_OPTIONAL_KEYS, {"safety_paths", "census"})
         epoch = {"commit": "c" * 40, "spec_tohum_sha256": "d" * 64, "seed_sha256": None, "bootstrap_sha256": "e" * 64}
         self.assertIsNone(config._epoch(epoch, "e").seed_sha256)
         row = dict(SUMMARY["targets"][0])

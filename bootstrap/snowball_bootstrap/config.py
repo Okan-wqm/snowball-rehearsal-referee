@@ -306,6 +306,23 @@ class SeedEpoch:
 
 
 @dataclass(frozen=True)
+class CensusRule:
+    """One rule of a target's census set (`29zd` (1)): the tool's own rule id and the units it is enabled in, or
+    None when the set carries no units (the toy's)."""
+    rule_id: str
+    units: tuple[str, ...] | None
+
+
+@dataclass(frozen=True)
+class Census:
+    """A target's census set, ``targets[].census`` (`29zd` (1)): operator data written from the seed vector group
+    ``vector`` names (`29zd` (2)); the bootstrap referee holds it equal to that group at every judged pull (`cli`)."""
+    tool: str
+    vector: str
+    rules: tuple[CensusRule, ...]
+
+
+@dataclass(frozen=True)
 class Target:
     """A Stage 0 target (`25` 10a, `26c` ``targets[]``). ``identifiers`` are the names the generality check looks for
     in `referee/` (`asama-0/10` #genellik); ``base_sha`` is None for a target with no commit yet (the toy is empty
@@ -318,6 +335,7 @@ class Target:
     excluded_paths: tuple[str, ...]
     unit_candidates: tuple[str, ...]
     safety_paths: tuple[str, ...] = ()  # the owner's physical safety paths, when the row names them (`05`, `26c`)
+    census: Census | None = None  # the target's census set, when the row names one (`29zd`)
 
 
 @dataclass(frozen=True)
@@ -387,8 +405,11 @@ class Summary:
 EPOCH_KEYS = frozenset({"commit", "spec_tohum_sha256", "seed_sha256", "bootstrap_sha256"})
 TARGET_KEYS = frozenset({"id", "repo", "kind", "base_sha", "identifiers", "excluded_paths", "unit_candidates"})
 # The owner's optional physical safety paths (`05` "Fiziksel güvenlik", E421): they only widen what the brain's
-# `profile.derive` derives, so this referee checks their form and nothing else reads them here.
-TARGET_OPTIONAL_KEYS = frozenset({"safety_paths"})
+# `profile.derive` derives, so this referee checks their form and nothing else reads them here. The target's census
+# set (`29zd`, seed-113): its form here, its equality to the seed's vector group at every judged pull (`cli`).
+TARGET_OPTIONAL_KEYS = frozenset({"safety_paths", "census"})
+CENSUS_KEYS = frozenset({"tool", "vector", "rules"})  # `29zd` (1): exactly these keys
+CENSUS_RULE_KEYS = frozenset({"rule_id"})  # and `units`, on every rule or on none
 TARGET_KINDS = ("toy", "copy")
 OWNER_EXCEPTION_KEYS = frozenset({"stage", "carry_to", "reason"})
 
@@ -408,10 +429,47 @@ def _texts(row: dict[str, Any], key: str, where: str) -> tuple[str, ...]:
     return tuple(value)
 
 
+def _census(value: Any, units: tuple[str, ...], where: str) -> Census:
+    """``targets[].census``, read strictly (`29zd` (1), (5)): ``{tool, vector, rules: [{rule_id, units?}]}`` with
+    exactly these keys; one tool, a non-empty vector name, at least one rule, no rule id twice; ``units`` on every rule
+    or on none, each a non-empty list of distinct units of the target's own ``unit_candidates`` (`26c:33`). Anything
+    else is `census_invalid` and, the summary being the operator's, stops the run. No message names a rule id (`29e`):
+    a rule is named by its index."""
+    def invalid(why: str) -> ConfigError:
+        return ConfigError(f"census_invalid: {where}.census {why} (`29zd`)")
+
+    if not isinstance(value, dict) or set(value) != CENSUS_KEYS:
+        raise invalid(f"must have exactly the keys {', '.join(sorted(CENSUS_KEYS))}")
+    for key in ("tool", "vector"):
+        if not isinstance(value[key], str) or not value[key].strip():
+            raise invalid(f"{key} must be a non-empty string (one tool, one vector group)")
+    rows = value["rules"]
+    if not isinstance(rows, list) or not rows:
+        raise invalid("rules must be a non-empty list")
+    rules: list[CensusRule] = []
+    for i, row in enumerate(rows):
+        if not isinstance(row, dict) or not CENSUS_RULE_KEYS <= set(row) <= CENSUS_RULE_KEYS | {"units"}:
+            raise invalid(f"rules[{i}] must have the key rule_id, and optionally units")
+        if not isinstance(row["rule_id"], str) or not row["rule_id"].strip():
+            raise invalid(f"rules[{i}].rule_id must be a non-empty string")
+        found = row.get("units")
+        if "units" in row and not (isinstance(found, list) and found and len(set(found)) == len(found)
+                                   and all(isinstance(u, str) and u in units for u in found)):
+            raise invalid(f"rules[{i}].units must be a non-empty list of distinct units of the target's "
+                          "unit_candidates")
+        rules.append(CensusRule(row["rule_id"], tuple(found) if "units" in row else None))
+    if len({r.rule_id for r in rules}) != len(rules):
+        raise invalid("holds a rule twice")
+    if len({r.units is None for r in rules}) != 1:
+        raise invalid("carries units on some rules only")
+    return Census(value["tool"], value["vector"], tuple(rules))
+
+
 def target(row: Any, where: str) -> Target:
     """One ``targets[]`` row, read strictly: exactly `26c`'s keys, so a misspelt key stops the run instead of leaving a
     list unread (`26c`: a missing or unknown field fails closed). ``safety_paths`` may be left out; when present it is
-    a list of non-empty strings like the other lists."""
+    a list of non-empty strings like the other lists. ``census`` may be left out (`29zd`); when present its form is
+    `_census`'s."""
     if not isinstance(row, dict) or not TARGET_KEYS <= set(row) <= TARGET_KEYS | TARGET_OPTIONAL_KEYS:
         raise ConfigError(f"{where} must have exactly the keys {', '.join(sorted(TARGET_KEYS))}, and optionally "
                           f"{', '.join(sorted(TARGET_OPTIONAL_KEYS))} (`26c`)")
@@ -424,8 +482,9 @@ def target(row: Any, where: str) -> Target:
         raise ConfigError(f"{where}.kind must be one of {', '.join(TARGET_KINDS)}")
     if row["base_sha"] is not None and not (isinstance(row["base_sha"], str) and SHA_RE.match(row["base_sha"])):
         raise ConfigError(f"{where}.base_sha must be a 40-character commit SHA, or null for a target with no commit")
-    return Target(row["id"], row["repo"], row["kind"], row["base_sha"], _texts(row, "identifiers", where),
-                  _texts(row, "excluded_paths", where), _texts(row, "unit_candidates", where), safety)
+    lists = [_texts(row, key, where) for key in ("identifiers", "excluded_paths", "unit_candidates")]
+    census = _census(row["census"], lists[2], where) if "census" in row else None
+    return Target(row["id"], row["repo"], row["kind"], row["base_sha"], *lists, safety, census)
 
 
 def _epoch(row: Any, where: str) -> SeedEpoch:

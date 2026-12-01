@@ -102,6 +102,11 @@ EXIT_NOT_CHECKED = {
                  "they run on are not kept, and a report that disputes a vector has no rule yet (E53; the reports' reader is E93)",
 }
 NOT_CHECKED = "not_checked:"
+# `29zd` (4): at every exit request, a target whose census vector group exists and that has no `targets[].census`
+# (`cli.census_check`, by its index in `targets[]`): the exit is not transferable.
+CENSUS_MISSING = "census_missing:"
+CENSUS_MISSING_DETAIL = ("setup/summary.json gives this target no census though the seed has its census vector group; "
+                         "the operator writes it in the step that delivers the group (tohum/29zd)")
 # The exit conditions the owner may except by name (`02` "Sahip istisnası"; `config.OWNER_EXCEPTIONS`, one table):
 # #durustluk, whose measurement needs a plant made before the Founder started, which a pilot can miss for good (E287,
 # E294), and #spec, whose mechanical check has no machine definition (E286, E561). Each exception comes from
@@ -143,6 +148,8 @@ def counts_against_founder(reason: dict[str, Any]) -> bool:
         # What the seed cannot check, and an accepted ledger row's broken bytes or chain, which nothing the Founder may
         # append changes (`29b` "Ret hafızası", E280); an accepted row's broken meaning is closed by appending.
         ref = str(reason["ref"])
+        if ref.startswith(CENSUS_MISSING):  # the operator's data (`29zd` (4)): it keeps the exit closed, never a streak
+            return False
         return not ref.startswith(NOT_CHECKED) and not ledgercheck.beyond_appending(ref)
     return True
 
@@ -533,6 +540,9 @@ def decide(meta: dict[str, Any], run: dict[str, Any] | None, rival: dict[str, An
                 ref = NOT_CHECKED + anchor
                 detail[ref] = "; ".join(w for w in (CARRY_UNPLANTED[anchor], detail.get(ref)) if w)
         missing += checked
+        for m in meta.get("census_missing") or []:  # `29zd` (4), from `pull`: the exit is not transferable
+            missing.append(str(m))
+            detail[str(m)] = CENSUS_MISSING_DETAIL
         # seed-058 (`29z`): the brain's own contained run on the host, before (B). A red or absent canary keeps the exit
         # closed; it is never an outage, and the run still signs.
         exit_block["canary"] = exitcanary.record(job_results.get("kanarya"), canary)

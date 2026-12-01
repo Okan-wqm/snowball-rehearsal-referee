@@ -1103,7 +1103,7 @@ class OwnerDecisionPagesTest(unittest.TestCase):
         that carries the owner's list must load, and a malformed one must stop the run like any other list."""
         import tempfile
         from snowball_bootstrap import config
-        self.assertEqual(config.TARGET_OPTIONAL_KEYS, frozenset({"safety_paths"}))
+        self.assertEqual(config.TARGET_OPTIONAL_KEYS, frozenset({"safety_paths", "census"}))  # census: 29zd (E761)
         row = {"id": "copy", "repo": "owner/copy", "kind": "copy", "base_sha": "c" * 40, "identifiers": ["X"],
                "excluded_paths": [], "unit_candidates": ["packages/api"]}
         base = {"seed_commit": "a" * 40, "seed_tree_sha256": "b" * 64}
@@ -1304,7 +1304,7 @@ class YamlSubsetPageTest(unittest.TestCase):
         self.assertIn("`29r`", flat(spec_page("tohum", "29p")))
 
 
-VECTOR_PAGES = ("29f", "29g", "29h", "29i", "29j", "29k", "29m", "29n", "29o", "29za", "29zb", "29zc")
+VECTOR_PAGES = ("29f", "29g", "29h", "29i", "29j", "29k", "29m", "29n", "29o", "29za", "29zb", "29zc", "29zd")
 
 
 class VectorInterfacePagesTest(unittest.TestCase):
