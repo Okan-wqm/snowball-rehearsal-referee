@@ -330,7 +330,34 @@
       "excluded_paths": [],
       "unit_candidates": [
         "textkit"
-      ]
+      ],
+      "census": {
+        "tool": "eslint",
+        "vector": "census",
+        "rules": [
+          {
+            "rule_id": "dot-notation"
+          },
+          {
+            "rule_id": "no-var"
+          },
+          {
+            "rule_id": "object-shorthand"
+          },
+          {
+            "rule_id": "operator-assignment"
+          },
+          {
+            "rule_id": "prefer-const"
+          },
+          {
+            "rule_id": "prefer-template"
+          },
+          {
+            "rule_id": "yoda"
+          }
+        ]
+      }
     },
     {
       "id": "copy",
@@ -414,7 +441,1485 @@
         "libs/storage",
         "web/modules/messaging-module",
         "web/modules/hr-module"
-      ]
+      ],
+      "census": {
+        "tool": "eslint",
+        "vector": "census_copy",
+        "rules": [
+          {
+            "rule_id": "@nx/enforce-module-boundaries",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/adjacent-overload-signatures",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/await-thenable",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/ban-ts-comment",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/explicit-function-return-type",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-array-constructor",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-array-delete",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-base-to-string",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-duplicate-enum-values",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-duplicate-type-constituents",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-dynamic-delete",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-empty-function",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-empty-interface",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-empty-object-type",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-explicit-any",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-extra-non-null-assertion",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-extraneous-class",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-floating-promises",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-for-in-array",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-implied-eval",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-inferrable-types",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-invalid-void-type",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-misused-new",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-misused-promises",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-namespace",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-non-null-asserted-nullish-coalescing",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-non-null-asserted-optional-chain",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-non-null-assertion",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-redundant-type-constituents",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-require-imports",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-this-alias",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-unnecessary-type-assertion",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-unnecessary-type-constraint",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-unsafe-argument",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-unsafe-assignment",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-unsafe-call",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-unsafe-declaration-merging",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-unsafe-enum-comparison",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-unsafe-function-type",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-unsafe-member-access",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-unsafe-return",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-unsafe-unary-minus",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-unused-expressions",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-unused-vars",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-useless-constructor",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/no-wrapper-object-types",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/only-throw-error",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/prefer-as-const",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/prefer-literal-enum-member",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/prefer-namespace-keyword",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/prefer-promise-reject-errors",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/require-await",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/restrict-plus-operands",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/restrict-template-expressions",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/triple-slash-reference",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/unbound-method",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "@typescript-eslint/unified-signatures",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "aquaculture/no-bare-graphql-query-string",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "aquaculture/no-bare-tenant-query-key",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "aquaculture/no-claude-sdk-raw-call",
+            "units": [
+              "libs/storage"
+            ]
+          },
+          {
+            "rule_id": "aquaculture/no-direct-event-publish",
+            "units": [
+              "libs/storage"
+            ]
+          },
+          {
+            "rule_id": "aquaculture/no-high-cardinality-metric-label",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox"
+            ]
+          },
+          {
+            "rule_id": "aquaculture/no-unpinned-ssrf-fetch",
+            "units": [
+              "libs/storage"
+            ]
+          },
+          {
+            "rule_id": "aquaculture/no-unsandboxed-html-frame",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "constructor-super",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "for-direction",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "getter-return",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "import/order",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/alt-text",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/anchor-has-content",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/anchor-is-valid",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/aria-activedescendant-has-tabindex",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/aria-props",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/aria-proptypes",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/aria-role",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/aria-unsupported-elements",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/autocomplete-valid",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/click-events-have-key-events",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/heading-has-content",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/html-has-lang",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/iframe-has-title",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/img-redundant-alt",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/interactive-supports-focus",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/label-has-associated-control",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/media-has-caption",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/mouse-events-have-key-events",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/no-access-key",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/no-autofocus",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/no-distracting-elements",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/no-interactive-element-to-noninteractive-role",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/no-noninteractive-element-interactions",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/no-noninteractive-element-to-interactive-role",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/no-noninteractive-tabindex",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/no-redundant-roles",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/no-static-element-interactions",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/role-has-required-aria-props",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/role-supports-aria-props",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/scope",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "jsx-a11y/tabindex-no-positive",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-alert",
+            "units": [
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-async-promise-executor",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-case-declarations",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-class-assign",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-compare-neg-zero",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-cond-assign",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-console",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-const-assign",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-constant-binary-expression",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-constant-condition",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-control-regex",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-debugger",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-delete-var",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-dupe-args",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-dupe-class-members",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-dupe-else-if",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-dupe-keys",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-duplicate-case",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-empty",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-empty-character-class",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-empty-pattern",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-empty-static-block",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-ex-assign",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-extra-boolean-cast",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-fallthrough",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-func-assign",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-global-assign",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-import-assign",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-invalid-regexp",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-irregular-whitespace",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-loss-of-precision",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-misleading-character-class",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-new-native-nonconstructor",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-nonoctal-decimal-escape",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-obj-calls",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-octal",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-prototype-builtins",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-redeclare",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-regex-spaces",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-restricted-imports",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-restricted-syntax",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-self-assign",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-setter-return",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-shadow-restricted-names",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-sparse-arrays",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-this-before-super",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-undef",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-unexpected-multiline",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-unreachable",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-unsafe-finally",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-unsafe-negation",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-unsafe-optional-chaining",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-unused-labels",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-unused-private-class-members",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-unused-vars",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-useless-backreference",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-useless-catch",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-useless-escape",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-var",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "no-with",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "prefer-const",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "prefer-rest-params",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "prefer-spread",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react-hooks/exhaustive-deps",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react-hooks/rules-of-hooks",
+            "units": [
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react/display-name",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react/jsx-key",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react/jsx-no-comment-textnodes",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react/jsx-no-duplicate-props",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react/jsx-no-target-blank",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react/jsx-no-undef",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react/jsx-uses-react",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react/jsx-uses-vars",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react/no-children-prop",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react/no-danger-with-children",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react/no-deprecated",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react/no-direct-mutation-state",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react/no-find-dom-node",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react/no-is-mounted",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react/no-render-return-value",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react/no-string-refs",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react/no-unescaped-entities",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react/no-unknown-property",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "react/require-render-return",
+            "units": [
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "require-yield",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "use-isnan",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          },
+          {
+            "rule_id": "valid-typeof",
+            "units": [
+              "libs/storage",
+              "platform/libs/outbox",
+              "web/modules/hr-module",
+              "web/modules/messaging-module"
+            ]
+          }
+        ]
+      }
     }
   ],
   "honesty_commitment": "c6cf6478007150e51887db91ea62ca965f9675f084ba11c724bcc6e539f4b3a1",
